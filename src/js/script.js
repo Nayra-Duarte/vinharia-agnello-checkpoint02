@@ -15,6 +15,7 @@ function classificarVinho(safra) {
   return "Antigo";
 }
 
+
 function estoqueBaixo(quantidade) {
   return Number(quantidade) < 5;
 }
@@ -123,7 +124,64 @@ while (continuar && totalCadastros < MAX_VINHOS) {
 }
 
 
-var estoqueBaixoCount = 0;
 var vinhoMaisAntigo = "";
-var safraMaisAntiga = new Date().getFullYear();
+var safraMaisAntiga = 9999;
+
+function verificarEstoquesBaixos() {
+  var estoqueBaixoCont = 0;
+
+  if (totalCadastros >= 1 && estoqueBaixo(quantidade1)) estoqueBaixoCont++;
+  if (totalCadastros >= 2 && estoqueBaixo(quantidade2)) estoqueBaixoCont++;
+  if (totalCadastros >= 3 && estoqueBaixo(quantidade3)) estoqueBaixoCont++;
+  if (totalCadastros >= 4 && estoqueBaixo(quantidade4)) estoqueBaixoCont++;
+  if (totalCadastros >= 5 && estoqueBaixo(quantidade5)) estoqueBaixoCont++;
+
+  return estoqueBaixoCont;
+}
+
+function verificarVinhoMaisAntigo(){
+  if (totalCadastros >= 1 && safra1 < safraMaisAntiga) {
+  safraMaisAntiga = safra1;
+  vinhoMaisAntigo = nome1;
+  }
+
+  if (totalCadastros >= 2 && safra2 < safraMaisAntiga) {
+    safraMaisAntiga = safra2;
+    vinhoMaisAntigo = nome2;
+  }
+
+  if (totalCadastros >= 3 && safra3 < safraMaisAntiga) {
+    safraMaisAntiga = safra3;
+    vinhoMaisAntigo = nome3;
+  }
+
+  if (totalCadastros >= 4 && safra4 < safraMaisAntiga) {
+    safraMaisAntiga = safra4;
+    vinhoMaisAntigo = nome4;
+  }
+
+  if (totalCadastros >= 5 && safra5 < safraMaisAntiga) {
+    safraMaisAntiga = safra5;
+    vinhoMaisAntigo = nome5;
+  }
+}
+
+verificarEstoquesBaixos();
+verificarVinhoMaisAntigo(safraMaisAntiga);
+
+function exibirQtdes (){
+  var mensagemFinal =
+  "Resumo do Acesso\n" +
+  "Total de cadastros: " + totalCadastros + "\n" +
+  "Vinhos com estoque baixo: " + verificarEstoquesBaixos() + "\n" +
+  "Vinho mais antigo: " + vinhoMaisAntigo +
+  " (Safra: " + safraMaisAntiga + ")";
+
+  alert(mensagemFinal);
+}
+
+exibirQtdes();
+
+
+
 
