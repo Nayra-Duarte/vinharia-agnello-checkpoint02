@@ -177,6 +177,7 @@ function exibirQtdes (){
   "Vinho mais antigo: " + vinhoMaisAntigo +
   " (Safra: " + safraMaisAntiga + ")";
 
+  console.log(mensagemFinal);
   alert(mensagemFinal);
 }
 
